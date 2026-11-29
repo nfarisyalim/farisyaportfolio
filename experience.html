@@ -153,7 +153,16 @@
             <a href="family.html" class="nav-btn next-btn">Next: Family <i class='bx bx-right-arrow-alt'></i></a>
         </div>
     </main>
-       <!-- SCRIPT UNTUK LIGHTBOX -->
+        <!-- LIGHTBOX MODAL UNTUK EXPERIENCE IMAGES -->
+        <div id="exp-lightbox" class="exp-lightbox">
+            <span class="exp-close-btn">&times;</span>
+            <img class="exp-lightbox-content" id="exp-lightbox-img">
+            <div id="exp-lightbox-caption"></div>
+        </div>
+
+    </main>
+
+    <!-- SCRIPT UNTUK LIGHTBOX -->
     <script>
         const expLightbox = document.getElementById('exp-lightbox');
         const expLightboxImg = document.getElementById('exp-lightbox-img');
@@ -192,7 +201,6 @@
             }
         });
     </script>
-
         <footer>
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
     </footer>
