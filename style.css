@@ -1,4 +1,3 @@
-
 /* =========================================
    1. CSS VARIABLES & RESET
    ========================================= */
@@ -1128,6 +1127,145 @@ footer {
     }
 }
 
+/* =========================================
+   EDUCATION TABLE (COMPLEX & INTERACTIVE)
+   ========================================= */
+
+.table-container {
+    max-width: 950px;
+    margin: 0 auto 40px auto;
+    border-radius: 15px;
+    overflow: hidden; /* Supaya bucu table ikut rounded */
+    box-shadow: 0 10px 30px rgba(139, 30, 38, 0.15); /* Shadow lembut */
+    border: 2px solid var(--deep-red);
+    background: var(--text-light);
+}
+
+.edu-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Header Table */
+.edu-table th {
+    background-color: var(--deep-red);
+    color: var(--text-light);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* Cell Table */
+.edu-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--soft-beige);
+    vertical-align: middle;
+    font-family: var(--font-body);
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+/* Hilangkan border baris terakhir */
+.edu-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* EFEK HOVER BARIS (Complexity untuk lecturer!) */
+.edu-table tbody tr {
+    transition: background-color 0.3s ease;
+}
+.edu-table tbody tr:hover {
+    background-color: rgba(250, 240, 230, 0.6); /* Warnakan baris bila hover */
+}
+
+/* Susunan Logo dan Link */
+.place-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo Sekolah Bulat */
+.school-logo {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: var(--soft-beige);
+    padding: 5px;
+    border: 2px solid var(--deep-red);
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.edu-table tbody tr:hover .school-logo {
+    transform: scale(1.1) rotate(5deg); /* Logo membesar & pusing sikit bila hover baris */
+}
+
+/* Link Sekolah */
+.place-content a {
+    color: var(--deep-red);
+    text-decoration: none;
+    font-weight: 600;
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.place-content a:hover {
+    color: var(--dark-red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Ikon Link External */
+.place-content a i {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.place-content a:hover i {
+    transform: translate(3px, -3px); /* Ikon bergerak ke atas kanan bila hover */
+}
+
+/* Text Alignment & Achievement Styling */
+.center-text {
+    text-align: center;
+}
+
+.achievement-text {
+    font-weight: 600;
+    color: var(--deep-red);
+    margin-bottom: 5px;
+}
+
+.cgpa-text {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+/* Responsive untuk Mobile */
+@media (max-width: 768px) {
+    .table-container {
+        overflow-x: auto; /* Benarkan scroll horizontal kalau table terlalu besar */
+    }
+    .place-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .school-logo {
+        width: 40px;
+        height: 40px;
+    }
+}
+
 .animate-up {
     opacity: 0;
     animation: fadeInUp 1s ease-out forwards;
@@ -1201,6 +1339,73 @@ footer {
 .education-page {
     background: linear-gradient(rgba(250, 240, 230, 0.10), rgba(250, 240, 230, 0.10)), url('images/education.jpg') center/cover fixed;
     min-height: 100vh;
+}
+
+/* =========================================
+   SNAPSHOTS OF MY JOURNEY
+   ========================================= */
+
+.snapshots-section {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 40px 30px;
+    background: var(--text-light);
+    border: 2px dashed var(--deep-red);
+    border-radius: 20px;
+}
+
+.snapshots-title {
+    text-align: center;
+    color: var(--deep-red);
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.snapshots-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.snapshot-card {
+    background: var(--soft-beige);
+    border-radius: 12px;
+    padding: 12px;
+    width: 220px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.snapshot-card:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow: 0 8px 20px rgba(139, 30, 38, 0.2);
+}
+
+.snapshot-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.snapshot-card p {
+    margin-top: 12px;
+    font-family: var(--font-heading);
+    color: var(--deep-red);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .snapshot-card {
+        width: 100%;
+        max-width: 300px;
+    }
 }
 /* =========================================
    EXPERIENCE PAGE - CLEAN & FIXED
@@ -1313,37 +1518,54 @@ footer {
 }
 
 /* 3. Skills Section */
+/* =========================================
+   SKILLS LIST - BULLET POINT SEBARIS DALAM KOTAK
+   ========================================= */
+
 .exp-skills h4 {
-    color: var(--deep-red);
     font-family: var(--font-heading);
-    font-size: 1.3rem;
-    margin-bottom: 15px;
-    border-bottom: 1px dashed var(--deep-red);
-    padding-bottom: 5px;
-    display: inline-block;
-}
-
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.skill-tags span {
-    background: var(--soft-beige);
     color: var(--deep-red);
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-size: 0.95rem;
-    font-weight: 500;
-    border: 1px solid var(--deep-red);
-    transition: all 0.3s;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    border-bottom: 2px dashed var(--deep-red);
+    display: inline-block;
+    padding-bottom: 5px;
 }
 
-.skill-tags span:hover {
+.skill-list {
+    list-style-type: disc; /* Bullet point bulat (•) */
+    list-style-position: inside; /* Bullet kekal dalam kotak */
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap; /* Benarkan turun baris kalau panjang */
+    gap: 8px 20px; /* Jarak antara item */
+}
+
+.skill-list li {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    font-weight: 500;
+    background: var(--soft-beige);
+    padding: 6px 15px;
+    border-radius: 20px;
+    border: 1.5px solid var(--deep-red);
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.skill-list li:hover {
     background: var(--deep-red);
     color: var(--text-light);
-    transform: scale(1.05);
+    transform: translateY(-2px);
+}
+
+/* Responsive untuk Mobile */
+@media (max-width: 768px) {
+    .skill-list {
+        justify-content: center; /* Centerkan bullet point di phone */
+    }
 }
 
 /* 4. Navigation Buttons */
@@ -1414,6 +1636,73 @@ footer {
 .experience-page {
     background: linear-gradient(rgba(250, 240, 230, 0.05), rgba(250, 240, 230, 0.05)), url('images/education.jpg') center/cover fixed;
     min-height: 100vh;
+}
+/* =========================================
+   EXPERIENCE PAGE - ORDERED LIST (NOMBOR BULAT)
+   ========================================= */
+
+.exp-list {
+    list-style: none; /* Hilangkan nombor default */
+    counter-reset: exp-counter; /* Mula kira dari 0 */
+    padding: 0;
+    max-width: 950px;
+    margin: 0 auto 40px auto;
+}
+
+.exp-list > li {
+    counter-increment: exp-counter; /* Tambah 1 untuk setiap item */
+    position: relative;
+    margin-bottom: 35px;
+    padding-left: 70px; /* Ruang untuk nombor bulat di kiri */
+}
+
+/* NOMBOR BULAT DI SEBELAH KIRI */
+.exp-list > li::before {
+    content: counter(exp-counter); /* Nombor automatik (1, 2, 3...) */
+    position: absolute;
+    left: 0;
+    top: 25px; /* Selaraskan dengan tajuk */
+    width: 50px;
+    height: 50px;
+    background: var(--deep-red);
+    color: var(--text-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(139, 30, 38, 0.3);
+    z-index: 2;
+}
+
+/* Garisan penyambung antara nombor (optional, nampak macam timeline) */
+.exp-list > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 24px;
+    top: 75px;
+    bottom: -35px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--deep-red), transparent);
+    opacity: 0.3;
+}
+
+/* Responsive untuk Mobile */
+@media (max-width: 768px) {
+    .exp-list > li {
+        padding-left: 0;
+        padding-top: 60px; /* Ruang untuk nombor di atas */
+    }
+    .exp-list > li::before {
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .exp-list > li:not(:last-child)::after {
+        display: none;
+    }
 }
 /* =========================================
    FAMILY PAGE - 8 PAGE FLIPBOOK (BULLETPROOF)
@@ -2212,4 +2501,144 @@ audio:focus {
     background: linear-gradient(rgba(250, 240, 230, 0.60), rgba(250, 240, 230, 0.60)), url('images/education.jpg') center/cover fixed;
     min-height: 100vh;
 }
+/* =========================================
+   EXPERIENCE LIGHTBOX (KLIK GAMBAR UNTUK ZOOM)
+   ========================================= */
 
+/* 1. Buat gambar nampak boleh klik */
+.img-cap img {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.img-cap img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(139, 30, 38, 0.3);
+}
+
+/* 2. Lightbox Modal */
+.exp-lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    animation: fadeInExp 0.3s ease;
+}
+
+@keyframes fadeInExp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.exp-lightbox-content {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    object-fit: contain;
+}
+
+#exp-lightbox-caption {
+    color: var(--card-beige);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-style: italic;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.exp-close-btn {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+    background: var(--deep-red);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.exp-close-btn:hover {
+    color: var(--card-beige);
+    background: var(--dark-red);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .exp-close-btn {
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        font-size: 30px;
+    }
+    #exp-lightbox-caption {
+        font-size: 1.2rem;
+        padding: 0 20px;
+    }
+}
+/* BACK TO TOP BUTTON (ANTI-GAGAL) */
+/* BACK TO TOP BUTTON */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    
+    /* Warna Tema */
+    background-color: #8B1E26;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    
+    /* Bentuk Pill (Lonjong) */
+    border-radius: 30px;
+    padding: 12px 25px;
+    
+    cursor: pointer;
+    z-index: 99999;
+    
+    /* Buang opacity: 0 dan visibility: hidden supaya sentiasa keluar */
+    
+    /* Styling Teks */
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.back-to-top:hover {
+    background-color: #5C1015;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        padding: 10px 20px;
+        font-size: 0.85rem;
+    }
+}
