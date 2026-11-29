@@ -153,6 +153,45 @@
             <a href="family.html" class="nav-btn next-btn">Next: Family <i class='bx bx-right-arrow-alt'></i></a>
         </div>
     </main>
+       <!-- SCRIPT UNTUK LIGHTBOX -->
+    <script>
+        const expLightbox = document.getElementById('exp-lightbox');
+        const expLightboxImg = document.getElementById('exp-lightbox-img');
+        const expLightboxCaption = document.getElementById('exp-lightbox-caption');
+        const expCloseBtn = document.querySelector('.exp-close-btn');
+        const expImages = document.querySelectorAll('.img-cap img');
+
+        // Bila klik gambar, buka lightbox
+        expImages.forEach(img => {
+            img.addEventListener('click', function() {
+                expLightbox.style.display = 'flex';
+                expLightboxImg.src = this.src;
+                
+                // Ambil caption dari <p> dalam .img-cap
+                const caption = this.parentElement.querySelector('p');
+                expLightboxCaption.textContent = caption ? caption.textContent : '';
+            });
+        });
+
+        // Tutup bila klik X
+        expCloseBtn.addEventListener('click', () => {
+            expLightbox.style.display = 'none';
+        });
+
+        // Tutup bila klik luar gambar
+        expLightbox.addEventListener('click', (e) => {
+            if (e.target === expLightbox) {
+                expLightbox.style.display = 'none';
+            }
+        });
+
+        // Tutup bila tekan ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                expLightbox.style.display = 'none';
+            }
+        });
+    </script>
 
         <footer>
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
