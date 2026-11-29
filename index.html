@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -46,16 +45,16 @@
                 
                 <!-- 1. GAMBAR BESAR (MAIN POLAROID) -->
                 <div class="polaroid main-polaroid">
-                    <img src="images/farisya.JPG" alt="Farisya">
+                    <img src="images/farisya.jpg" alt="Farisya">
                 </div>
 
                 <!-- 2. DUA GAMBAR KECIL (SIDE POLAROIDS) -->
                 <div class="side-polaroids">
                     <div class="polaroid small-polaroid">
-                        <img src="images/farisya2.JPG" alt="Memory 1">
+                        <img src="images/farisya2.jpg" alt="farisya 1">
                     </div>
                     <div class="polaroid small-polaroid">
-                        <img src="images/farisya3.jpg" alt="Memory 2">
+                        <img src="images/farisya3.jpg" alt="farisya 2">
                     </div>
                 </div>
                 
@@ -70,9 +69,33 @@
         </section>
     </main>
 
-    <footer>
+        <footer>
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
     </footer>
+    
+    <!-- BACK TO TOP BUTTON (TEKS SAHAJA, TAKDE IKON) -->
+    <button id="backToTop" class="back-to-top">Back to Top</button>
+
+    <!-- SCRIPT BACK TO TOP -->
+    <script>
+        // Fungsi untuk scroll ke atas
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Fungsi untuk tunjuk/sembunyi butang bila scroll
+        window.addEventListener('scroll', function() {
+            var btn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+
 
     <!-- JavaScript untuk Real-Time Clock -->
     <script>
@@ -106,7 +129,7 @@
         
         updateClock();
         setInterval(updateClock, 1000);
-    </script>
-
+</script>
+  
 </body>
 </html>
