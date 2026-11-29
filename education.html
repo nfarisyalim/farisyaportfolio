@@ -33,76 +33,115 @@
     <main class="page-container">
         <h2 class="page-title">My Education Journey 🕮</h2>
         
-        <!-- TABLE DENGAN ANIMASI -->
-        <div class="table-container animate-up">
-            <table class="education-table">
-                <thead>
-                    <tr>
-                        <th>Year</th>
-                        <th>Place</th>
-                        <th>Achievement</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="num-font">2011 – 2012</td>
-                        <td>SMART READER</td>
-                        <td class="achievement">–</td>
-                    </tr>
-                    <tr>
-                        <td class="num-font">2013 – 2018</td>
-                        <td>SJK (C) TAMPOI</td>
-                        <td class="achievement">
-                            <abbr title="Ujian Pencapaian Sekolah Rendah">UPSR</abbr> (4A, 3B, 1C)
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="num-font">2019 – 2023</td>
-                        <td>SMK BANDAR BARU UDA</td>
-                        <td class="achievement">
-                            <abbr title="Sijil Pelajaran Malaysia">SPM</abbr> (7A, 1B)
-                        </td>
-                    </tr>
-                    <tr class="highlight-row">
-                        <td class="num-font">2024 – Now</td>
-                        <!-- Tiada abbreviation untuk UiTM -->
-                        <td>Universiti Teknologi Mara (UiTM) Cawangan Johor</td>
-                        <td class="achievement">
-                            Diploma in Information Management<br>
-                            <strong>Current CGPA: 3.82</strong>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <div class="table-container">
+    <table class="edu-table">
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Place</th>
+                <th style="text-align: center;">Achievement</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- SMART READER -->
+            <tr>
+                <td>2011 – 2012</td>
+                <td>
+                    <div class="place-content">
+                        <img src="images/logosmartreader.jpg" alt="Smart Reader Logo" class="school-logo">
+                        <a href="https://smartreader.edu.my/company-profile/" target="_blank">
+                            SMART READER KIDS <i class='bx bx-link-external'></i>
+                        </a>
+                    </div>
+                </td>
+                <td class="center-text">-</td>
+            </tr>
 
-        <!-- BOX MY JOURNEY (5 GAMBAR ZIG-ZAG) -->
-        <div class="journey-box animate-up delay-1">
-            <h3 class="journey-title">Snapshots of My Journey 👣</h3>
-            <div class="journey-grid">
-                <div class="journey-item">
-                    <img src="images/smartreader.jpg" alt="Journey 1">
+            <!-- SJK(C) TAMPOI -->
+            <tr>
+                <td>2013 – 2018</td>
+                <td>
+                    <div class="place-content">
+                        <img src="images/logosjkc.jpg" alt="SJKC Tampoi Logo" class="school-logo">
+                        <a href="https://r.search.yahoo.com/_ylt=A2RTFt1cIgxrDAMAzYjjPwx.;_ylu=Y29sbwNhcC1zb3V0aGVhc3QtMQRwb3MDMgR2dGlkAwRzZWMDc3I-/RV=2/RE=1797166941/RO=10/RU=https%3a%2f%2fsekolah2u.com%2flisting%2fsekolah-jenis-kebangsaan-cina-tampoi%2f/RK=2/RS=3rrUCJlf6AQwp44Bh55FiO8qTmM-" target="_blank">
+                            SJK (C) TAMPOI <i class='bx bx-link-external'></i>
+                        </a>
+                    </div>
+                </td>
+                <td class="center-text achievement-text">UPSR (4A, 3B, 1C)</td>
+            </tr>
+
+            <!-- SMK BANDAR BARU UDA -->
+            <tr>
+                <td>2019 – 2023</td>
+                <td>
+                    <div class="place-content">
+                        <img src="images/logosmkbbu.jpg" alt="SMK BBU Logo" class="school-logo">
+                        <a href="https://r.search.yahoo.com/_ylt=A2RTFt0.Igxr2AIAzAvjPwx.;_ylu=Y29sbwNhcC1zb3V0aGVhc3QtMQRwb3MDMQR2dGlkAwRzZWMDc3I-/RV=2/RE=1797166911/RO=10/RU=https%3a%2f%2fwww.facebook.com%2fSMKBBUOfficial%2f/RK=2/RS=yLwxKm5NyiV.TThIlY0AnuvO9s0-" target="_blank">
+                            SMK BANDAR BARU UDA <i class='bx bx-link-external'></i>
+                        </a>
+                    </div>
+                </td>
+                <td class="center-text achievement-text">SPM (7A, 1B)</td>
+            </tr>
+
+            <!-- UiTM -->
+            <tr>
+                <td>2024 – Now</td>
+                <td>
+                    <div class="place-content">
+                        <img src="images/logouitm.jpg" alt="UiTM Logo" class="school-logo">
+                        <a href="https://johor.uitm.edu.my/" target="_blank">
+                            Universiti Teknologi Mara (UiTM) Cawangan Johor Kampus Segamat <i class='bx bx-link-external'></i>
+                        </a>
+                    </div>
+                </td>
+                <td class="center-text">
+                    <div class="achievement-text">Diploma in Information Management</div>
+                    <div class="cgpa-text">Current CGPA: 3.82</div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+        <!-- SNAPSHOTS OF MY JOURNEY -->
+        <div class="snapshots-section">
+            <h2 class="snapshots-title">Snapshots of My Journey 👣</h2>
+            
+            <div class="snapshots-grid">
+                <!-- Gambar 1 -->
+                <div class="snapshot-card">
+                    <img src="images/smartreader.jpg" alt="Birthday Celebration">
                     <p>Birthday Celebration at School</p>
                 </div>
-                <div class="journey-item">
-                    <img src="images/primaryschool.jpg" alt="Journey 2">
+                
+                <!-- Gambar 2 -->
+                <div class="snapshot-card">
+                    <img src="images/primaryschool.jpg" alt="Last Day Primary School">
                     <p>Last Day of Primary School</p>
                 </div>
-                <div class="journey-item">
-                    <img src="images/lastpaper.jpg" alt="Journey 3">
+                
+                <!-- Gambar 3 -->
+                <div class="snapshot-card">
+                    <img src="images/lastpaper.jpg" alt="Last Day High School">
                     <p>Last Day of Highschool</p>
                 </div>
-                <div class="journey-item">
-                    <img src="images/spmgraduation.jpg" alt="Journey 4">
+                
+                <!-- Gambar 4 -->
+                <div class="snapshot-card">
+                    <img src="images/spmgraduation.jpg" alt="SPM Graduation">
                     <p>SPM Graduation</p>
                 </div>
-                <div class="journey-item">
-                    <img src="images/deanlist.jpg" alt="Journey 5">
+                
+                <!-- Gambar 5 -->
+                <div class="snapshot-card">
+                    <img src="images/deanlist.jpg" alt="Dean List">
                     <p>Dean List Streak</p>
                 </div>
             </div>
         </div>
 
+        <!-- NAVIGATION BUTTONS -->
         <!-- NAVIGATION BUTTONS -->
         <div class="page-navigation animate-up delay-2">
             <a href="personality-goals.html" class="nav-btn back-btn"><i class='bx bx-left-arrow-alt'></i> Back to Personality & Goals</a>
@@ -110,9 +149,29 @@
         </div>
     </main>
 
-    <footer>
+       <footer>
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
     </footer>
+    
+    <!-- BACK TO TOP BUTTON (TEKS SAHAJA, TAKDE IKON) -->
+    <button id="backToTop" class="back-to-top">Back to Top</button>
 
+    <!-- SCRIPT BACK TO TOP -->
+    <script>
+        // Fungsi untuk scroll ke atas
+        document.getElementById('backToTop').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Fungsi untuk tunjuk/sembunyi butang bila scroll
+        window.addEventListener('scroll', function() {
+            var btn = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+    </script>
 </body>
 </html>
