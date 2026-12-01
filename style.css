@@ -60,7 +60,9 @@ header {
     text-underline-offset: 5px;
 }
 
-   
+/* =========================================
+   3. MARQUEE BAR
+   ========================================= */
 .marquee-bar {
     background-color: var(--card-beige);
     color: var(--deep-red);
@@ -81,6 +83,7 @@ header {
     0% { transform: translateX(100vw); }
     100% { transform: translateX(-100%); }
 }
+
 
 /* =========================================
    4. HOME PAGE (HERO SECTION)
