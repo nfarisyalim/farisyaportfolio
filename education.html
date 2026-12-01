@@ -141,6 +141,54 @@
             </div>
         </div>
 
+               </tbody>
+    </table>
+</div>
+        <!-- IMAGE MAP: PETA PENDIDIKAN SAYA 🗺️ -->
+        <div class="map-section">
+            <h2 class="map-title">My Education Journey Across Malaysia 🗺️</h2>
+            <p class="map-subtitle">Click on each state to learn more about my educational journey!</p>
+            
+            <div class="map-container">
+    <img src="images/myedumap.jpg" usemap="#image-map" 
+         style="max-width: 100%; height: auto; border-radius: 15px;">
+    
+    <map name="image-map">
+    <area target="" alt="Smart Reader Kids (2011-2012)" title="Smart Reader Kids (2011-2012)" href="#smart-reader" coords="7,576,565,113" shape="rect">
+    <area target="" alt="SJKC Tampoi (2013-2018)" title="SJKC Tampoi (2013-2018)" href="#sjkc-tampoi" coords="643,310,916,953" shape="rect">
+    <area target="" alt="SMK Bandar Baru Uda (2019-2023)" title="SMK Bandar Baru Uda (2019-2023)" href="#smk-bbu" coords="1010,164,1307,770" shape="rect">
+    <area target="" alt="UiTM Cawangan Johor (2024-Now)" title="UiTM Cawangan Johor (2024-Now)" href="#uitm-johor" coords="1382,967,1676,186" shape="rect">
+</map>
+            </div>
+            
+            <!-- INFO BOXES DI BAWAH PETA -->
+            <div class="map-info-grid">
+                <div class="map-info-card" id="smart-reader">
+                    <h4>🎒 Smart Reader Kids</h4>
+                    <p class="map-year">2011 – 2012</p>
+                    <p>Johor Bahru • Early Childhood Education</p>
+                </div>
+                
+                <div class="map-info-card" id="sjkc-tampoi">
+                    <h4>🏫 SJKC Tampoi</h4>
+                    <p class="map-year">2013 – 2018</p>
+                    <p>Tampoi, Johor • Primary School • UPSR (4A, 3B, 1C)</p>
+                </div>
+                
+                <div class="map-info-card" id="smk-bbu">
+                    <h4>📚 SMK Bandar Baru Uda</h4>
+                    <p class="map-year">2019 – 2023</p>
+                    <p>Johor Bahru • Secondary School • SPM (7A, 1B)</p>
+                </div>
+                
+                <div class="map-info-card" id="uitm-johor">
+                    <h4>🎓 UiTM Cawangan Johor</h4>
+                    <p class="map-year">2024 – Now</p>
+                    <p>Diploma in Information Management • CGPA: 3.82</p>
+                </div>
+            </div>
+        </div>
+
         <!-- NAVIGATION BUTTONS -->
         <!-- NAVIGATION BUTTONS -->
         <div class="page-navigation animate-up delay-2">
@@ -173,5 +221,93 @@
             }
         });
     </script>
+<!-- SCRIPT AUTO-FIX IMAGE MAP COORDINATES -->
+<script>
+    function resizeImageMap() {
+        var img = document.querySelector('img[usemap="#image-map"]');
+        if (!img) return;
+        
+        // Kira nisbah pengecilan
+        var actualWidth = img.offsetWidth;
+        var naturalWidth = img.naturalWidth;
+        var scale = actualWidth / naturalWidth;
+
+        // Update coordinates untuk semua area
+        var areas = document.querySelectorAll('map[name="image-map"] area');
+        areas.forEach(function(area) {
+            // Simpan coordinates asal
+            if (!area.dataset.originalCoords) {
+                area.dataset.originalCoords = area.coords;
+            }
+            // Kira coordinates baru ikut saiz gambar
+            var coords = area.dataset.originalCoords.split(',').map(Number);
+            area.coords = coords.map(function(c) { return Math.round(c * scale); }).join(',');
+        });
+    }
+
+    // Jalankan script bila page load dan bila saiz window berubah
+    window.addEventListener('load', resizeImageMap);
+    window.addEventListener('resize', resizeImageMap);
+</script>
+    <!-- SCRIPT FIX IMAGE MAP & SMOOTH SCROLL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. AUTO-FIX KOORDINAT GAMBAR BILA MENGEcil
+            const img = document.querySelector('img[usemap="#image-map"]');
+            if (img) {
+                const originalWidth = img.naturalWidth;
+                const areas = img.nextElementSibling.querySelectorAll('area');
+                
+                // Simpan koordinat asal dalam memory
+                areas.forEach(area => {
+                    area.dataset.originalCoords = area.coords;
+                });
+
+                // Fungsi untuk scale koordinat ikut saiz gambar semasa
+                function updateMap() {
+                    const actualWidth = img.offsetWidth;
+                    const scale = actualWidth / originalWidth;
+                    areas.forEach(area => {
+                        const coords = area.dataset.originalCoords.split(',').map(Number);
+                        area.coords = coords.map(c => Math.round(c * scale)).join(',');
+                    });
+                }
+                
+                // Jalankan bila page load dan bila window di-resize
+                window.addEventListener('resize', updateMap);
+                updateMap();
+            }
+
+            // 2. BUAT SCROLL JADI SMOOTH (TAK JUMP KASAR)
+            document.querySelectorAll('area[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        e.preventDefault(); // Elak browser jump kasar
+                        targetElement.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'center' 
+                        });
+                        
+                        // Bonus: Highlight kotak bila sampai (bagi user tahu dia dah sampai)
+                        targetElement.style.transition = 'all 0.5s ease';
+                        targetElement.style.transform = 'scale(1.03)';
+                        targetElement.style.boxShadow = '0 0 20px rgba(139, 30, 38, 0.4)';
+                        
+                        setTimeout(() => {
+                            targetElement.style.transform = 'scale(1)';
+                            targetElement.style.boxShadow = 'none';
+                        }, 1500);
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
 </body>
 </html>
