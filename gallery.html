@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<!-- FIX 1: Hanya satu tag body dengan class -->
+
 <body class="gallery-page">
 
     <header>
@@ -30,7 +30,7 @@
         <h2 class="page-title">My Gallery 🗁</h2>
         <p class="page-subtitle">A collection of my favorite moments and memories.</p>
 
-        <!-- FIX 2: VIDEO DILETAKKAN DI LUAR GRID (Supaya boleh center & besar) -->
+       
         <div class="video-wrapper">
             <video controls muted loop playsinline>
                 <source src="videos/mylife.mp4" type="video/mp4">
@@ -39,7 +39,7 @@
             <p class="video-caption">A Special Moment ♡</p>
         </div>
         
-        <!-- FIX 3: GRID HANYA UNTUK GAMBAR -->
+       
         <div class="gallery-grid">
             <div class="gallery-item">
                 <img src="images/dump1.jpg" alt="Sunset at the beach">
@@ -137,57 +137,57 @@
                 <img src="images/dump24.jpg" alt="New outfit">
                 <div class="overlay"><p>sibsss</p></div>
             </div>
-        </div> <!-- FIX 4: PENUTUP GRID DI SINI -->
+        </div> 
 
-        <!-- LIGHTBOX MODAL -->
+    
         <div id="lightbox" class="lightbox">
             <span class="close-btn">&times;</span>
             <img class="lightbox-content" id="lightbox-img">
             <div id="lightbox-caption"></div>
         </div>
 
-        <!-- NAVIGATION BUTTONS -->
+        
         <div class="page-navigation">
             <a href="family.html" class="nav-btn back-btn"><i class='bx bx-left-arrow-alt'></i> Back to Family</a>
             <a href="contact.html" class="nav-btn next-btn">Next: Contact Me <i class='bx bx-right-arrow-alt'></i></a>
         </div>
     </main>
 
-    <!-- JavaScript untuk Lightbox -->
+    
        <script>
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
         const closeBtn = document.querySelector('.close-btn');
         
-        // Ambil semua gambar SAHAJA (tak termasuk video)
+        
         const galleryImages = document.querySelectorAll('.gallery-item img');
 
-        // Fungsi untuk buka Lightbox
+       
         galleryImages.forEach(img => {
             img.addEventListener('click', function() {
                 lightbox.style.display = 'flex';
                 lightboxImg.src = this.src;
                 
-                // FIX: Cari caption dengan selamat (takkan crash)
+                
                 const overlayText = this.parentElement.querySelector('.overlay p');
                 
                 if (overlayText) {
-                    // Kalau ada overlay, guna teks tu
+                    
                     lightboxCaption.textContent = overlayText.textContent;
                 } else {
-                    // Kalau takde overlay (macam video atau gambar lain), guna alt text
+                   
                     lightboxCaption.textContent = this.alt || "My Gallery";
                 }
             });
         });
 
-        // Tutup lightbox bila klik butang X
+        
         closeBtn.addEventListener('click', () => {
             lightbox.style.display = 'none';
         });
 
-        // Tutup lightbox bila klik di luar gambar
+        
         lightbox.addEventListener('click', (e) => {
             if (e.target === lightbox) {
                 lightbox.style.display = 'none';
@@ -199,17 +199,17 @@
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
     </footer>
     
-    <!-- BACK TO TOP BUTTON (TEKS SAHAJA, TAKDE IKON) -->
+    
     <button id="backToTop" class="back-to-top">Back to Top</button>
 
-    <!-- SCRIPT BACK TO TOP -->
+    
     <script>
-        // Fungsi untuk scroll ke atas
+        
         document.getElementById('backToTop').addEventListener('click', function() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Fungsi untuk tunjuk/sembunyi butang bila scroll
+       
         window.addEventListener('scroll', function() {
             var btn = document.getElementById('backToTop');
             if (window.scrollY > 300) {
