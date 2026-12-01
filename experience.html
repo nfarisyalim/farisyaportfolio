@@ -33,7 +33,7 @@
             
                <ol class="exp-list">
     
-    <!-- ITEM 1: INTERNSHIP EXPERIENCE -->
+   
     <li>
         <div class="exp-card glow-box">
             <div class="exp-header">
@@ -59,7 +59,7 @@
                 </div>
             </div>
 
-            <!-- ✅ SATU exp-skills SAHAJA -->
+            
             <div class="exp-skills">
                 <h4>Skills & Knowledge Learned:</h4>
                 <ul class="skill-list">
@@ -71,7 +71,7 @@
         </div>
     </li>
 
-    <!-- ITEM 2: FACULTY ACTIVITY -->
+    
     <li>
         <div class="exp-card glow-box">
             <div class="exp-header">
@@ -95,7 +95,7 @@
                 </div>
             </div>
 
-            <!-- ✅ SATU exp-skills SAHAJA -->
+           
             <div class="exp-skills">
                 <h4>Skills & Knowledge Learned:</h4>
                 <ul class="skill-list">
@@ -107,7 +107,7 @@
         </div>
     </li>
 
-    <!-- ITEM 3: COLLEGE ACTIVITY -->
+    
     <li>
         <div class="exp-card glow-box">
             <div class="exp-header">
@@ -133,7 +133,7 @@
                 </div>
             </div>
 
-            <!-- ✅ SATU exp-skills SAHAJA -->
+           
             <div class="exp-skills">
                 <h4>Skills & Knowledge Learned:</h4>
                 <ul class="skill-list">
@@ -147,13 +147,13 @@
 
 </ol>
 
-        <!-- NAVIGATION BUTTONS -->
+        
         <div class="page-navigation">
             <a href="education.html" class="nav-btn back-btn"><i class='bx bx-left-arrow-alt'></i> Back to Education</a>
             <a href="family.html" class="nav-btn next-btn">Next: Family <i class='bx bx-right-arrow-alt'></i></a>
         </div>
     </main>
-        <!-- LIGHTBOX MODAL UNTUK EXPERIENCE IMAGES -->
+       
         <div id="exp-lightbox" class="exp-lightbox">
             <span class="exp-close-btn">&times;</span>
             <img class="exp-lightbox-content" id="exp-lightbox-img">
@@ -162,7 +162,7 @@
 
     </main>
 
-    <!-- SCRIPT UNTUK LIGHTBOX -->
+    
     <script>
         const expLightbox = document.getElementById('exp-lightbox');
         const expLightboxImg = document.getElementById('exp-lightbox-img');
@@ -170,31 +170,31 @@
         const expCloseBtn = document.querySelector('.exp-close-btn');
         const expImages = document.querySelectorAll('.img-cap img');
 
-        // Bila klik gambar, buka lightbox
+        
         expImages.forEach(img => {
             img.addEventListener('click', function() {
                 expLightbox.style.display = 'flex';
                 expLightboxImg.src = this.src;
                 
-                // Ambil caption dari <p> dalam .img-cap
+                
                 const caption = this.parentElement.querySelector('p');
                 expLightboxCaption.textContent = caption ? caption.textContent : '';
             });
         });
 
-        // Tutup bila klik X
+      
         expCloseBtn.addEventListener('click', () => {
             expLightbox.style.display = 'none';
         });
 
-        // Tutup bila klik luar gambar
+       
         expLightbox.addEventListener('click', (e) => {
             if (e.target === expLightbox) {
                 expLightbox.style.display = 'none';
             }
         });
 
-        // Tutup bila tekan ESC
+       
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 expLightbox.style.display = 'none';
@@ -205,17 +205,16 @@
         <p>&copy; 2026 Farisya's IMD318 Portfolio | Thank you for visiting! </p>
     </footer>
     
-    <!-- BACK TO TOP BUTTON (TEKS SAHAJA, TAKDE IKON) -->
+  
     <button id="backToTop" class="back-to-top">Back to Top</button>
 
-    <!-- SCRIPT BACK TO TOP -->
     <script>
-        // Fungsi untuk scroll ke atas
+     
         document.getElementById('backToTop').addEventListener('click', function() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
-        // Fungsi untuk tunjuk/sembunyi butang bila scroll
+        
         window.addEventListener('scroll', function() {
             var btn = document.getElementById('backToTop');
             if (window.scrollY > 300) {
